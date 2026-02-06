@@ -1,0 +1,127 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Hello World!</title>
+
+</head>
+
+<body>
+  <div class="titlebar-drag-region"></div>
+  <div class="app-container">
+    <div class="search-container">
+      <div class="header-row">
+        <button id="header-back-btn" class="icon-btn hidden" aria-label="Back" style="margin-right: 0;">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </button>
+        <div class="search-input-wrapper">
+          <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+            stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+          <input type="text" class="search-input" id="search-input" placeholder="" autofocus />
+        </div>
+        <div class="menu-container">
+          <button id="menu-btn" class="icon-btn" aria-label="Menu">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="1"></circle>
+              <circle cx="12" cy="5" r="1"></circle>
+              <circle cx="12" cy="19" r="1"></circle>
+            </svg>
+          </button>
+          <div id="dropdown-menu" class="dropdown-menu hidden">
+            <div class="dropdown-item language-selector">
+              <span class="menu-icon">🌐</span>
+              <select id="language-select"
+                style="background: transparent; border: none; color: inherit; cursor: pointer; font-size: inherit; outline: none; flex: 1;">
+                <option value="en">English</option>
+                <option value="zh-CN">简体中文</option>
+                <option value="zh-TW">繁體中文</option>
+                <option value="ja">日本語</option>
+              </select>
+            </div>
+            <div class="dropdown-item" id="export-btn">
+              <span class="menu-icon">📤</span> Export Data
+            </div>
+            <div class="dropdown-item" id="import-btn">
+              <span class="menu-icon">📥</span> Import Data
+            </div>
+            <div class="dropdown-item" id="refresh-btn">
+              <span class="menu-icon">🔄</span> Refresh All
+            </div>
+            <div class="dropdown-item" id="clear-cache-btn">
+              <span class="menu-icon">🗑️</span> Clear Cache
+            </div>
+            <div class="dropdown-item" id="quit-app-btn">
+              <span class="menu-icon">❌</span> Quit App
+            </div>
+          </div>
+        </div>
+        <input type="file" id="import-input" accept=".json" style="display: none;">
+      </div>
+    </div>
+    <div class="content-area">
+      <!-- Content will be rendered by JavaScript -->
+    </div>
+
+
+    <!-- Add Category Modal -->
+    <dialog id="add-category-modal">
+      <div class="modal-content">
+        <h2>Add Category</h2>
+        <form method="dialog" id="add-category-form">
+          <div class="form-group">
+            <label for="category-title">Name</label>
+            <input type="text" id="category-title" required placeholder="e.g. Technology">
+          </div>
+          <div class="form-group">
+            <label>Icon</label>
+            <div class="icon-input-wrapper">
+              <input type="text" id="category-icon" value="📁" maxlength="2" placeholder="Emoji">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-add-category-btn">Cancel</button>
+            <button type="submit" id="confirm-add-category-btn">Add Category</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+
+    <!-- Add Feed Modal -->
+    <dialog id="add-feed-modal">
+      <div class="modal-content">
+        <h2>Add RSS Feed</h2>
+        <form method="dialog" id="add-feed-form">
+          <div class="form-group">
+            <label for="feed-title">Title</label>
+            <input type="text" id="feed-title" required placeholder="e.g. Technology News">
+          </div>
+          <div class="form-group">
+            <label for="feed-url">RSS URL</label>
+            <input type="url" id="feed-url" required placeholder="https://example.com/rss">
+          </div>
+          <div class="form-group">
+            <label>Icon</label>
+            <div class="icon-input-wrapper">
+              <input type="text" id="feed-icon" value="📰" maxlength="2" placeholder="Emoji">
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" id="cancel-add-btn">Cancel</button>
+            <button type="submit" id="confirm-add-btn">Add Feed</button>
+          </div>
+        </form>
+      </div>
+    </dialog>
+  </div>
+  <script type="module" src="/src/renderer.ts"></script>
+</body>
+
+</html>
